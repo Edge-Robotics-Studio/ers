@@ -1,11 +1,52 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import React from 'react';
+import React, { useEffect } from 'react';
 import { serviceData } from "../data/serviceData.jsx";
 const ServiceDetails = () => {
     const { slug } = useParams();
     const service = serviceData.find(s => s.slug === slug);
+
+    useEffect(() => {
+        if (!service) return;
+        const originalTitle = document.title;
+        const pageTitle = `${service.title} - Edge Robotics Studio`;
+        document.title = pageTitle;
+
+        const updateTag = (selector, attr, val, createTag) => {
+            let el = document.querySelector(selector);
+            if (!el && createTag) {
+                el = createTag();
+                document.head.appendChild(el);
+            }
+            if (el) el.setAttribute(attr, val);
+        };
+
+        const canonicalUrl = `https://edgeroboticsstudio.com/services/${service.slug}/`;
+        updateTag('link[rel="canonical"]', 'href', canonicalUrl, () => {
+            const link = document.createElement('link');
+            link.setAttribute('rel', 'canonical');
+            return link;
+        });
+
+        if (service.description) {
+            updateTag('meta[name="description"]', 'content', service.description, () => {
+                const meta = document.createElement('meta');
+                meta.setAttribute('name', 'description');
+                return meta;
+            });
+            updateTag('meta[property="og:description"]', 'content', service.description);
+            updateTag('meta[name="twitter:description"]', 'content', service.description);
+        }
+
+        updateTag('meta[property="og:title"]', 'content', pageTitle);
+        updateTag('meta[name="twitter:title"]', 'content', pageTitle);
+        updateTag('meta[property="og:url"]', 'content', canonicalUrl);
+
+        return () => {
+            document.title = originalTitle;
+        };
+    }, [service]);
     if (!service) {
         return (
             <div className="min-h-screen flex items-center justify-center bg-background text-white">
