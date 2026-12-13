@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence, LayoutGroup } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
@@ -17,6 +17,17 @@ const Navbar = () => {
       setHidden(false);
     }
   });
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { name: "Home", href: "/" },
@@ -137,15 +148,6 @@ const Navbar = () => {
             {/* Ambient Background Glows */}
             <div className="hidden md:block absolute top-1/4 left-0 w-64 h-64 bg-primary/20 blur-[120px] rounded-full pointer-events-none"></div>
             <div className="hidden md:block absolute bottom-1/4 right-0 w-64 h-64 bg-blue-600/20 blur-[120px] rounded-full pointer-events-none"></div>
-
-            <div className="absolute top-6 right-4 md:right-8 z-[100]">
-                 <button 
-                   className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-white/10 border border-white/20 text-white transition-all active:scale-95"
-                   onClick={() => setMobileMenuOpen(false)}
-                 >
-                    <X size={24} />
-                 </button>
-            </div>
 
             <div className="flex flex-col items-center gap-10 w-full px-6 relative z-10 flex-1 justify-center">
               {navLinks.map((link, i) => (
