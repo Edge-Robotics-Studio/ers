@@ -14,7 +14,7 @@ const Footer = () => {
                 <div className="lg:col-span-4">
                     <h4 className="text-white font-semibold mb-6 uppercase tracking-wider text-xs">Connect</h4>
                     <div className="flex gap-4">
-                        <a href="https://github.com/edgeroboticsstudio" aria-label="GitHub" target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-lg hover:bg-primary hover:text-slate-950 transition-all">
+                        <a href="https://github.com/Edge-Robotics-Studio" aria-label="GitHub" target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-lg hover:bg-primary hover:text-slate-950 transition-all">
                             <FaGithub size={20} />
                         </a>
                         <a href="https://www.linkedin.com/company/edgeroboticsstudio" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="p-2 bg-slate-800 rounded-lg hover:bg-primary hover:text-slate-950 transition-all">
