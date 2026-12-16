@@ -100,3 +100,49 @@ export const youtubeVideos = [
         youtubeId: "fMZNogHoeFw"
     }
 ];
+
+// Events - Categorized text-only list (no images)
+export const attendedEvents = [
+    {
+        id: "evt-1",
+        title: "Arduino Day",
+        date: "2026",
+        location: "Gandhinagar",
+        category: "Organizer"
+    },
+    {
+        id: "evt-2",
+        title: "Vigyan Ashram Open House Exhibition",
+        date: "2026",
+        location: "Pune",
+        category: "Presenter"
+    },
+    {
+        id: "evt-3",
+        title: "MakerFest",
+        date: "2025",
+        location: "Vadodara",
+        category: "Presenter"
+    },
+    {
+        id: "evt-4",
+        title: "ROSCon India",
+        date: "2025",
+        location: "Pune",
+        category: "Attended"
+    },
+    {
+        id: "evt-6",
+        title: "Gujarat Robotics Connect",
+        date: "2024",
+        location: "Gandhinagar",
+        category: "Attended"
+    },
+    {
+        id: "evt-5",
+        title: "ROSCon India",
+        date: "2024",
+        location: "Bangalore",
+        category: "Attended"
+    }
+];
