@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, Clock, Settings, Briefcase, Home, Package, GraduationCap } from "lucide-react";
 import { serviceData } from "../data/serviceData";
 import { projectData } from "../data/projectData";
+import { FacilityGrid } from "./Facility";
 
 const Studio = () => {
     const tabs = [
@@ -106,6 +107,17 @@ const Studio = () => {
                                 </Link>
                             </motion.div>
                         ))}
+                    </motion.div>
+                );
+            case "facility":
+                return (
+                    <motion.div
+                        key="facility"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                    >
+                        <FacilityGrid />
                     </motion.div>
                 );
             default:
