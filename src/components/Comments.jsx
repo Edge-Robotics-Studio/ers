@@ -14,7 +14,7 @@ const Comments = () => {
                 reactionsEnabled="1"
                 emitMetadata="0"
                 inputPosition="top"
-                theme="https://github.com/Edge-Robotics-Studio/ers/blob/main/src/components/Comments.jsx"
+                theme="https://github.com/Edge-Robotics-Studio/ers/blob/main/src/Blog/giscus-theme.css"
                 lang="en"
                 loading="lazy"
             />
