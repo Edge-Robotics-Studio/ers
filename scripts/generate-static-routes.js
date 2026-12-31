@@ -18,7 +18,6 @@ const NOINDEX_ROUTES = [
   'facility/',
   'product/',
   'courses/',
-  'careers/',
   'projects/edge-ai-manipulator/',
   'blog/1-year-of-edge-robotics-studio/',
 ];
@@ -294,6 +293,23 @@ function generatePage(routePath, noindex, templateHtml) {
           <p style="color:#94a3b8;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;">Innovative hardware and software developments, including our flagship Edge AI Manipulator arm.</p>
           <a href="${DOMAIN}/studio/?tab=projects" style="color:#0ea5e9;font-weight:600;text-decoration:none;">Explore Projects &rarr;</a>
         </div>
+      </div>
+    </main>
+  </div>`;
+  } else if (trimmedRoute === 'careers') {
+    // ── Careers Page ──
+    pageTitle = 'Careers - Edge Robotics Studio';
+    pageDescription = 'Explore career opportunities at Edge Robotics Studio. No current openings right now — check back later for future roles in robotics and embedded systems.';
+    prerenderedBody = `
+  <div style="min-height:100vh;background-color:#0f172a;color:#fff;padding-top:8rem;padding-bottom:6rem;">
+    <main style="max-width:48rem;margin:0 auto;padding:0 1.5rem;text-align:center;">
+      <h1 style="font-size:2.5rem;font-weight:900;margin-bottom:1rem;color:#fff;">Careers</h1>
+      <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:3rem;">Join us in building accessible robotics, embedded systems, and intelligent machines.</p>
+      <div style="background:rgba(30,41,59,0.8);border:1px solid #334155;border-radius:1.5rem;padding:2.5rem;">
+        <p style="color:#0ea5e9;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">No Current Openings</p>
+        <h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Nothing open right now</h2>
+        <p style="color:#94a3b8;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;">We don't have any open positions at the moment. Please check back after sometime for future opportunities at Edge Robotics Studio.</p>
+        <a href="${DOMAIN}/contact/" style="display:inline-block;background:#1e293b;color:#fff;padding:0.75rem 1.75rem;border-radius:9999px;border:1px solid #334155;font-weight:600;text-decoration:none;">Get in Touch</a>
       </div>
     </main>
   </div>`;
