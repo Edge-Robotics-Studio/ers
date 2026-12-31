@@ -32,11 +32,12 @@ export const servicesSEO = [
   {
     slug: 'computer-vision-ai',
     title: 'Computer Vision & AI',
-    description: 'Object detection, SLAM, perception pipelines using OpenCV and deep learning frameworks.',
+    description: 'Custom computer vision, object detection, semantic segmentation, Visual SLAM, and edge AI perception pipelines built with OpenCV, PyTorch, and ROS 2.',
     content: [
-      'Empowering robots to perceive and understand their surroundings.',
-      'The studio designs robust perception pipelines capable of processing complex visual data in real-time.',
-      'Solutions leverage OpenCV and modern deep learning frameworks to implement object detection, semantic segmentation, and Simultaneous Localization and Mapping (SLAM), allowing autonomous systems to intelligently interact with dynamic environments.'
+      'Empowering robots and embedded systems to perceive, interpret, and act on their surroundings in real time.',
+      'At Edge Robotics Studio, we engineer end-to-end perception pipelines tailored to the compute, latency, and power constraints of real hardware. Rather than stopping at notebook prototypes, we take models from dataset curation and training through quantization, hardware acceleration, calibration, and ROS 2 deployment on edge devices.',
+      'Solutions leverage OpenCV, PyTorch, ONNX Runtime, and TensorRT to deliver real-time object detection, multi-object tracking, semantic and instance segmentation, and Visual SLAM for autonomous navigation and manipulation. We also handle monocular, stereo, fisheye, and depth camera calibration alongside sensor fusion with IMU and LiDAR streams.',
+      'Whether your platform is an autonomous rover navigating unstructured terrain, a nano-drone operating in GPS-denied indoor spaces, a robotic arm picking parts, or an embedded inspection unit, every pipeline is validated across Gazebo/Webots simulation and physical hardware with reproducible accuracy and latency benchmarks.'
     ]
   },
   {

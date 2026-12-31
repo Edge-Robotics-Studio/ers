@@ -216,8 +216,25 @@ function generatePage(routePath, noindex, templateHtml) {
     const slug = segments[1];
     const service = servicesSEO.find(s => s.slug === slug);
     if (service) {
+      const escapeHtml = (str) => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
       pageTitle = `${service.title} - Edge Robotics Studio`;
       pageDescription = service.description;
+
+      const breadcrumbLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${DOMAIN}/services/` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl }
+        ]
+      };
+
       extraHeadTags = `
   <script type="application/ld+json">
   {
@@ -232,20 +249,24 @@ function generatePage(routePath, noindex, templateHtml) {
     },
     "url": "${canonicalUrl}"
   }
+  </script>
+  <script type="application/ld+json">
+  ${JSON.stringify(breadcrumbLd, null, 2).replace(/\n/g, '\n  ')}
   </script>`;
+
       prerenderedBody = `
   <div style="min-height:100vh;background-color:#0f172a;color:#fff;padding-top:8rem;padding-bottom:6rem;">
     <article style="max-width:56rem;margin:0 auto;padding:0 1.5rem;">
       <nav style="margin-bottom:2rem;"><a href="${DOMAIN}/services/" style="color:#94a3b8;text-decoration:none;">&larr; Back to Services</a></nav>
-      <h1 style="font-size:2.5rem;font-weight:900;margin-bottom:1.5rem;color:#fff;line-height:1.2;">${service.title}</h1>
-      <p style="font-size:1.25rem;color:#0ea5e9;margin-bottom:2rem;line-height:1.6;">${service.description}</p>
+      <h1 style="font-size:2.5rem;font-weight:900;margin-bottom:1.5rem;color:#fff;line-height:1.2;">${escapeHtml(service.title)}</h1>
+      <p style="font-size:1.25rem;color:#0ea5e9;margin-bottom:2rem;line-height:1.6;">${escapeHtml(service.description)}</p>
       <div style="font-size:1.125rem;line-height:1.8;color:#cbd5e1;">
-        ${service.content.map(p => `<p style="margin-bottom:1.5rem;">${p}</p>`).join('\n        ')}
+        ${service.content.map(p => `<p style="margin-bottom:1.5rem;">${escapeHtml(p)}</p>`).join('\n        ')}
       </div>
       <div style="margin-top:3rem;padding:2rem;background:rgba(30,41,59,0.8);border:1px solid #334155;border-radius:1.5rem;">
-        <h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Build your next project with Edge Robotics Studio</h2>
-        <p style="color:#94a3b8;margin-bottom:1.5rem;">Edge Robotics Studio is ready to tackle your hardest robotics challenges.</p>
-        <a href="${DOMAIN}/contact/" style="display:inline-block;background:#0ea5e9;color:#fff;padding:0.75rem 1.75rem;border-radius:0.75rem;font-weight:600;text-decoration:none;">Start a Conversation</a>
+        <h2 style="font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:0.75rem;">Need help with ${escapeHtml(service.title)}?</h2>
+        <p style="color:#94a3b8;margin-bottom:1.5rem;">Reach out to discuss your project requirements and see how Edge Robotics Studio can accelerate your timelines.</p>
+        <a href="${DOMAIN}/contact/" style="display:inline-block;background:#0ea5e9;color:#fff;padding:0.75rem 1.75rem;border-radius:0.75rem;font-weight:600;text-decoration:none;">Contact Us</a>
       </div>
     </article>
   </div>`;
