@@ -13,6 +13,7 @@ import ProjectDetails from "./components/ProjectDetails";
 import Facility from "./components/Facility";
 import Product from "./components/Product";
 import Courses from "./components/Courses";
+import Careers from "./components/Careers";
 import Studio from "./components/Studio";
 import Media from "./components/Media";
 import Footer from "./components/Footer";
@@ -73,6 +74,7 @@ function App() {
           <Route path="/facility" element={<Facility />} />
           <Route path="/product" element={<Product />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/careers" element={<Careers />} />
         </Routes>
         <Footer />
         <BackToTop />
