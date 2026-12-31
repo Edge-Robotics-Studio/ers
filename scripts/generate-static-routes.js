@@ -18,6 +18,7 @@ const NOINDEX_ROUTES = [
   'facility/',
   'product/',
   'courses/',
+  'careers/',
   'projects/edge-ai-manipulator/',
   'blog/1-year-of-edge-robotics-studio/',
 ];

@@ -35,6 +35,7 @@ const Navbar = () => {
     { name: "Studio", href: "/studio/" },
     { name: "Blog", href: "/blog/" },
     { name: "Media", href: "/media/" },
+    { name: "Careers", href: "/careers/" },
   ];
 
   const isLinkActive = (href) => {
@@ -98,7 +99,7 @@ const Navbar = () => {
                 ) : (
                   <Link
                     to={link.href}
-                    className={`relative px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 block ${isLinkActive(link.href) ? "text-white" : "text-gray-300 hover:text-white hover:bg-white/5"}`}
+                    className={`relative px-4 xl:px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 block whitespace-nowrap ${isLinkActive(link.href) ? "text-white" : "text-gray-300 hover:text-white hover:bg-white/5"}`}
                   >
                     {isLinkActive(link.href) && (
                       <motion.span

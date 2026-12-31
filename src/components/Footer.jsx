@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaYoutube, FaEnvelope } from 'react-icons/fa';
 
 const Footer = () => {
@@ -30,8 +31,12 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
-                © {new Date().getFullYear()} Edge Robotics Studio. All rights reserved.
+            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm text-slate-400">
+                <span>© {new Date().getFullYear()} Edge Robotics Studio. All rights reserved.</span>
+                <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
+                <Link to="/careers/" className="hover:text-primary transition-colors">
+                    Careers
+                </Link>
             </div>
         </footer>
     );
