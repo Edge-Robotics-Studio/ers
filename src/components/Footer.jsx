@@ -1,13 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaLinkedin, FaYoutube, FaEnvelope } from 'react-icons/fa';
+import logo from '../assets/logo.png';
 
 const Footer = () => {
     return (
         <footer className="bg-secondary text-slate-300 py-12 sm:py-16 border-t border-slate-800">
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-16">
                 <div className="flex flex-col items-start lg:col-span-8">
-                    <h3 className="text-2xl font-bold text-white mb-6">Edge Robotics Studio</h3>
+                    <Link to="/" className="flex items-center gap-2.5 mb-5 -ml-2.5 md:-ml-3 group">
+                        <div className="relative shrink-0">
+                            <div className="absolute inset-0 bg-primary/20 blur-md rounded-full scale-110 group-hover:bg-primary/40 transition-colors"></div>
+                            <img src={logo} className="relative w-16 h-16 md:w-[76px] md:h-[76px] z-10" alt="Edge Robotics Studio Logo" />
+                        </div>
+                        <span className="h-[48px] md:h-[56px] mt-[1.5px] md:mt-[2px] flex flex-col justify-between font-medium tracking-wider text-[13px] md:text-[15.5px] leading-none text-white">
+                            <span>Edge</span>
+                            <span>Robotics</span>
+                            <span>Studio</span>
+                        </span>
+                    </Link>
                     <p className="text-sm text-slate-400 leading-relaxed text-justify max-w-[350px]" style={{ textAlignLast: 'justify' }}>
                         Bridging the gap between knowledge and creation by making technology, tools, and learning accessible to anyone who wants to learn, build, and innovate.
                     </p>
@@ -31,12 +42,8 @@ const Footer = () => {
                     </div>
                 </div>
             </div>
-            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm text-slate-400">
-                <span>© {new Date().getFullYear()} Edge Robotics Studio. All rights reserved.</span>
-                <span className="hidden sm:inline text-slate-600" aria-hidden="true">•</span>
-                <Link to="/careers/" className="hover:text-primary transition-colors">
-                    Careers
-                </Link>
+            <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
+                © {new Date().getFullYear()} Edge Robotics Studio. All rights reserved.
             </div>
         </footer>
     );

@@ -58,13 +58,15 @@ const Navbar = () => {
           className="pointer-events-auto w-full max-w-6xl bg-slate-900/40 backdrop-blur-2xl border border-white/10 shadow-2xl shadow-black/50 rounded-full h-16 md:h-[72px] flex items-center justify-between px-3 md:px-3 text-white overflow-visible relative"
         >
           {/* Logo Section */}
-          <Link to="/" className="flex items-center gap-3 relative z-50 md:pl-5 group" onClick={() => setMobileMenuOpen(false)}>
-            <div className="relative">
+          <Link to="/" className="flex items-center gap-2 relative z-50 md:pl-5 group" onClick={() => setMobileMenuOpen(false)}>
+            <div className="relative shrink-0">
               <div className="absolute inset-0 bg-primary/20 blur-md rounded-full scale-110 group-hover:bg-primary/40 transition-colors"></div>
-              <img src={logo} className="relative w-8 h-8 md:w-10 md:h-10 z-10" alt="Logo" />
+              <img src={logo} className="relative w-[54px] h-[54px] md:w-[62px] md:h-[62px] z-10" alt="Logo" />
             </div>
-            <span className="font-medium tracking-wider text-sm lg:text-base hidden xl:block whitespace-nowrap">
-              Edge Robotics Studio
+            <span className="h-[36px] md:h-[42px] mt-[1px] md:mt-[1.5px] flex flex-col justify-between font-medium tracking-wider text-[10px] md:text-[11.5px] leading-none text-white">
+              <span>Edge</span>
+              <span>Robotics</span>
+              <span>Studio</span>
             </span>
           </Link>
 
