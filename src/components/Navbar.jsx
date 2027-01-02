@@ -33,14 +33,23 @@ const Navbar = () => {
     { name: "Home", href: "/" },
     { name: "About", href: "/about/" },
     { name: "Studio", href: "/studio/" },
-    { name: "Blog", href: "/blog/" },
-    { name: "Media", href: "/media/" },
+    { name: "Resources", href: "/resources/" },
     { name: "Careers", href: "/careers/" },
   ];
 
   const isLinkActive = (href) => {
     if (href === "/") return location.pathname === "/";
     const path = location.pathname.replace(/\/$/, "");
+    if (href === "/resources/") {
+      return (
+        path === "/resources" ||
+        path.startsWith("/resources/") ||
+        path === "/blog" ||
+        path.startsWith("/blog/") ||
+        path === "/media" ||
+        path.startsWith("/media/")
+      );
+    }
     const target = href.replace(/\/$/, "");
     return path === target || path.startsWith(target + "/");
   };
@@ -77,20 +86,34 @@ const Navbar = () => {
               <div key={link.name} className="relative group">
                 {link.dropdown ? (
                   <>
-                    <button className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-medium transition-all hover:bg-white/10 text-gray-300 hover:text-white">
-                      {link.name}
-                      <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />
+                    <button
+                      type="button"
+                      className={`relative flex items-center gap-1.5 px-4 xl:px-5 py-2.5 rounded-full text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
+                        link.dropdown.some((drop) => isLinkActive(drop.href))
+                          ? "text-white"
+                          : "text-gray-300 hover:text-white hover:bg-white/5"
+                      }`}
+                    >
+                      {link.dropdown.some((drop) => isLinkActive(drop.href)) && (
+                        <motion.span
+                          layoutId="navbar-active-pill"
+                          transition={{ type: "spring", stiffness: 420, damping: 35, mass: 0.8 }}
+                          className="absolute inset-0 rounded-full bg-white/10 shadow-md border border-white/5"
+                        />
+                      )}
+                      <span className="relative z-10">{link.name}</span>
+                      <ChevronDown size={14} className="relative z-10 group-hover:rotate-180 transition-transform duration-300" />
                     </button>
                     
                     {/* Modern Floating Dropdown */}
-                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-60 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 -translate-y-4 group-hover:translate-y-0">
-                      <div className="bg-slate-900/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-3 shadow-2xl flex flex-col gap-1 relative overflow-hidden">
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 w-48 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 -translate-y-4 group-hover:translate-y-0">
+                      <div className="bg-slate-900/90 backdrop-blur-2xl border border-white/10 rounded-3xl p-2.5 shadow-2xl flex flex-col gap-1 relative overflow-hidden">
                         <div className="hidden md:block absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] -z-10 rounded-full"></div>
                         {link.dropdown.map(drop => (
                           <Link 
                             key={drop.name} 
                             to={drop.href}
-                            className={`px-4 py-3 text-sm rounded-2xl transition-all flex items-center ${location.pathname === drop.href ? "bg-primary/20 text-primary font-semibold" : "text-gray-300 hover:bg-white/10 hover:text-white"}`}
+                            className={`px-4 py-3 text-sm rounded-2xl transition-all flex items-center ${isLinkActive(drop.href) ? "bg-primary/20 text-primary font-semibold" : "text-gray-300 hover:bg-white/10 hover:text-white"}`}
                           >
                             <span className="relative z-10">{drop.name}</span>
                           </Link>
@@ -171,7 +194,7 @@ const Navbar = () => {
                             to={drop.href}
                             onClick={() => setMobileMenuOpen(false)}
                             className={`px-5 py-3 rounded-2xl text-base font-medium transition-all shadow-md ${
-                              location.pathname === drop.href ? "bg-primary text-slate-950 font-bold" : "bg-slate-800/80 border border-white/5 text-gray-300 hover:bg-slate-700 hover:text-white"
+                              isLinkActive(drop.href) ? "bg-primary text-slate-950 font-bold" : "bg-slate-800/80 border border-white/5 text-gray-300 hover:bg-slate-700 hover:text-white"
                             }`}
                           >
                             {drop.name}

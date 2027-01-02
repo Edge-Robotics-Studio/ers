@@ -271,6 +271,36 @@ function generatePage(routePath, noindex, templateHtml) {
     </article>
   </div>`;
     }
+  } else if (trimmedRoute === 'resources') {
+    // ── Resources Hub Page ──
+    pageTitle = 'Resources - Edge Robotics Studio';
+    pageDescription = 'Explore blog articles, media highlights, workshops, project demonstrations, and robotics events from Edge Robotics Studio.';
+    prerenderedBody = `
+  <div style="min-height:100vh;background-color:#0f172a;color:#fff;padding-top:8rem;padding-bottom:6rem;">
+    <main style="max-width:80rem;margin:0 auto;padding:0 1.5rem;">
+      <h1 style="font-size:2.5rem;font-weight:900;margin-bottom:1rem;color:#fff;">Resources</h1>
+      <p style="font-size:1.125rem;color:#94a3b8;margin-bottom:3rem;max-width:48rem;">
+        Insights, workshops, events, and project demonstrations from Edge Robotics Studio.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:2rem;">
+        <div style="background:rgba(30,41,59,0.8);border:1px solid #334155;border-radius:1.5rem;padding:2rem;">
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:0.75rem;"><a href="${DOMAIN}/blog/" style="color:#fff;text-decoration:none;">Blog</a></h2>
+          <p style="color:#94a3b8;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;">Technical articles, studio milestones, and reflections on robotics and embedded systems.</p>
+          <a href="${DOMAIN}/resources/?tab=blog" style="color:#0ea5e9;font-weight:600;text-decoration:none;">Read Blog &rarr;</a>
+        </div>
+        <div style="background:rgba(30,41,59,0.8);border:1px solid #334155;border-radius:1.5rem;padding:2rem;">
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:0.75rem;"><a href="${DOMAIN}/media/" style="color:#fff;text-decoration:none;">Media</a></h2>
+          <p style="color:#94a3b8;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;">Workshop photos, project demonstration videos, and YouTube content.</p>
+          <a href="${DOMAIN}/resources/?tab=media" style="color:#0ea5e9;font-weight:600;text-decoration:none;">Explore Media &rarr;</a>
+        </div>
+        <div style="background:rgba(30,41,59,0.8);border:1px solid #334155;border-radius:1.5rem;padding:2rem;">
+          <h2 style="font-size:1.35rem;font-weight:700;margin-bottom:0.75rem;"><a href="${DOMAIN}/resources/?tab=events" style="color:#fff;text-decoration:none;">Events</a></h2>
+          <p style="color:#94a3b8;font-size:0.95rem;line-height:1.6;margin-bottom:1.5rem;">Conferences, exhibitions, and robotics events organized, presented, and attended.</p>
+          <a href="${DOMAIN}/resources/?tab=events" style="color:#0ea5e9;font-weight:600;text-decoration:none;">View Events &rarr;</a>
+        </div>
+      </div>
+    </main>
+  </div>`;
   } else if (trimmedRoute === 'studio') {
     // ── Studio Hub Page ──
     pageTitle = 'Studio - Edge Robotics Studio';

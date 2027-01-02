@@ -95,7 +95,7 @@ const BlogPostCard = ({ post, index }) => (
     </motion.div>
 );
 
-const Blog = () => {
+const Blog = ({ embedded = false }) => {
     const definedNames = categoryDefinitions.map((c) => c.name);
     const postCategories = Array.from(new Set(blogPosts.map((p) => p.category))).filter(Boolean);
     const extraCategories = postCategories
@@ -107,6 +107,50 @@ const Blog = () => {
         }));
 
     const allCategories = [...categoryDefinitions, ...extraCategories];
+
+    const content = (
+        <div className="space-y-20">
+            {allCategories.map((category) => {
+                const posts = blogPosts.filter((post) => post.category === category.name);
+                if (posts.length === 0) return null;
+
+                const IconComponent = category.icon;
+
+                return (
+                    <section key={category.name} className="space-y-8">
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b border-slate-800 gap-4">
+                            <div className="flex items-center gap-3.5">
+                                <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
+                                    <IconComponent size={22} />
+                                </div>
+                                <div>
+                                    <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                                        {category.name}
+                                    </h2>
+                                    {category.description && (
+                                        <p className="text-sm text-gray-400 mt-1">
+                                            {category.description}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+                            <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest bg-slate-800/60 px-3 py-1.5 rounded-full border border-slate-700/50 self-start sm:self-auto">
+                                {posts.length} {posts.length === 1 ? "Post" : "Posts"}
+                            </span>
+                        </div>
+
+                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            {posts.map((post, index) => (
+                                <BlogPostCard key={post.id} post={post} index={index} />
+                            ))}
+                        </div>
+                    </section>
+                );
+            })}
+        </div>
+    );
+
+    if (embedded) return content;
 
     return (
         <div className="pt-32 pb-24 min-h-screen bg-slate-900 border-b border-slate-800 text-white relative overflow-hidden">
@@ -132,45 +176,7 @@ const Blog = () => {
                     </motion.p>
                 </div>
 
-                <div className="space-y-20">
-                    {allCategories.map((category) => {
-                        const posts = blogPosts.filter((post) => post.category === category.name);
-                        if (posts.length === 0) return null;
-
-                        const IconComponent = category.icon;
-
-                        return (
-                            <section key={category.name} className="space-y-8">
-                                <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-4 border-b border-slate-800 gap-4">
-                                    <div className="flex items-center gap-3.5">
-                                        <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20 text-primary">
-                                            <IconComponent size={22} />
-                                        </div>
-                                        <div>
-                                            <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
-                                                {category.name}
-                                            </h2>
-                                            {category.description && (
-                                                <p className="text-sm text-gray-400 mt-1">
-                                                    {category.description}
-                                                </p>
-                                            )}
-                                        </div>
-                                    </div>
-                                    <span className="text-xs font-semibold text-slate-400 uppercase tracking-widest bg-slate-800/60 px-3 py-1.5 rounded-full border border-slate-700/50 self-start sm:self-auto">
-                                        {posts.length} {posts.length === 1 ? "Post" : "Posts"}
-                                    </span>
-                                </div>
-
-                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                    {posts.map((post, index) => (
-                                        <BlogPostCard key={post.id} post={post} index={index} />
-                                    ))}
-                                </div>
-                            </section>
-                        );
-                    })}
-                </div>
+                {content}
             </div>
         </div>
     );

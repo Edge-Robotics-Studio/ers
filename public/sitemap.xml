@@ -27,14 +27,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://edgeroboticsstudio.com/resources/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://edgeroboticsstudio.com/blog/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://edgeroboticsstudio.com/media/</loc>
-    <lastmod>2026-10-08</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
