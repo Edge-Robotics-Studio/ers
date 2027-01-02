@@ -14,6 +14,7 @@ import Facility from "./components/Facility";
 import Product from "./components/Product";
 import Courses from "./components/Courses";
 import Careers from "./components/Careers";
+import Resources from "./components/Resources";
 import Studio from "./components/Studio";
 import Media from "./components/Media";
 import Footer from "./components/Footer";
@@ -65,7 +66,9 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/media" element={<Media />} />
+          <Route path="/media/events" element={<Navigate to="/resources?tab=events" replace />} />
           <Route path="/media/:section" element={<Media />} />
+          <Route path="/resources" element={<Resources />} />
           <Route path="/studio" element={<Studio />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetails />} />
